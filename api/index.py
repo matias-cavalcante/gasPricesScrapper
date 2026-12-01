@@ -2,16 +2,14 @@ from flask import Flask, jsonify, request, Response
 import json
 from flask_cors import CORS
 
-from dataN1 import response as resn1
-from dataN1 import stationsAndPricesN1
-
-from dataAtlantsolia import response as resatlanso
-from dataAtlantsolia import stationsAndPricesAO
-
-from dataOB import response as respob
-from dataOB import stationsAndPricesOB
-
-import scrapOrkan  # carefull here
+# Temporarily disabled non-Olís modules to prevent import errors
+# from dataN1 import response as resn1
+# from dataN1 import stationsAndPricesN1
+# from dataAtlantsolia import response as resatlanso
+# from dataAtlantsolia import stationsAndPricesAO
+# from dataOB import response as respob
+# from dataOB import stationsAndPricesOB
+# import scrapOrkan  
 
 from scrapOlis import totalStationsInDict as respolis
 
@@ -22,57 +20,29 @@ CORS(app)
 def home():
     return jsonify({
         "status": "Online",
-        "message": "Gas Prices Scrapper API is running!",
+        "message": "Gas Prices Scrapper API is running (Olís isolated)!",
         "available_endpoints": [
-            "/api/n1",
-            "/api/atlanso",
-            "/api/ob",
-            "/api/orkan",
-            "/api/olis"
+            "/olis"
         ]
     })
 
 
-@app.route('/n1', methods=['GET'])
-def n1():
-    data = stationsAndPricesN1(resn1)
-    json_data = json.dumps(data, ensure_ascii=False)
-    response = Response(
-        json_data, content_type='application/json; charset=utf-8')
-    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    print("RESPONSE DEBUG", response)
-    return response
+# --- Disabled temporarily ---
+# @app.route('/n1', methods=['GET'])
+# def n1():
+#     ...
 
+# @app.route('/atlanso', methods=['GET'])
+# def atlansolia():
+#     ...
 
-@app.route('/atlanso', methods=['GET'])
-def atlansolia():
-    data = stationsAndPricesAO(resatlanso)
-    json_data = json.dumps(data, ensure_ascii=False)
-    response = Response(
-        json_data, content_type='application/json; charset=utf-8')
-    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    return response
+# @app.route('/ob', methods=['GET'])
+# def ob():
+#     ...
 
-
-@app.route('/ob', methods=['GET'])
-def ob():
-    data = stationsAndPricesOB(respob)
-    json_data = json.dumps(data, ensure_ascii=False)
-    response = Response(
-        json_data, content_type='application/json; charset=utf-8')
-    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    return response
-
-
-@app.route('/orkan', methods=['GET'])
-def orkan():
-    data = scrapOrkan.main()
-    print(data)
-    json_data = json.dumps(data, ensure_ascii=False)
-    response = Response(
-        json_data, content_type='application/json; charset=utf-8')
-    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    return response
+# @app.route('/orkan', methods=['GET'])
+# def orkan():
+#     ...
 
 
 @app.route('/olis', methods=['GET'])
