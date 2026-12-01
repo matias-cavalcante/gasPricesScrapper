@@ -11,7 +11,8 @@ from flask_cors import CORS
 # from dataOB import stationsAndPricesOB
 # import scrapOrkan  
 
-from scrapOlis import totalStationsInDict as respolis
+# from scrapOlis import totalStationsInDict as respolis  # Disabled: variable does not exist in scrapOlis.py
+from scrapOlis import scrape_olis_stations
 
 app = Flask(__name__)
 CORS(app)
@@ -22,7 +23,7 @@ def home():
         "status": "Online",
         "message": "Gas Prices Scrapper API is running (Olís isolated)!",
         "available_endpoints": [
-            "/olis"
+            "/api/olis"
         ]
     })
 
@@ -45,9 +46,11 @@ def home():
 #     ...
 
 
-@app.route('/olis', methods=['GET'])
+# @app.route('/olis', methods=['GET'])  # Disabled: frontend calls /api/olis
+@app.route('/api/olis', methods=['GET'])
 def olis():
-    data = respolis
+    # data = respolis  # Disabled: replaced with live function call below
+    data = scrape_olis_stations()
     json_data = json.dumps(data, ensure_ascii=False)
     response = Response(
         json_data, content_type='application/json; charset=utf-8')
