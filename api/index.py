@@ -47,6 +47,8 @@ def home():
 
 
 # @app.route('/olis', methods=['GET'])  # Disabled: frontend calls /api/olis
+
+"""
 @app.route('/api/olis', methods=['GET'])
 def olis():
     # data = respolis  # Disabled: replaced with live function call below
@@ -55,7 +57,24 @@ def olis():
     response = Response(
         json_data, content_type='application/json; charset=utf-8')
     response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    return response
+    return response"""
+
+@app.route('/api/olis', methods=['GET'])
+def olis():
+    try:
+        # Run your scraper function
+        data = scrape_olis_stations()
+        
+        # Print to Vercel logs so you can check stdout
+        print(f"[DEBUG] Scraped data result type: {type(data)}, length: {len(data) if isinstance(data, (dict, list)) else 'N/A'}")
+        print(f"[DEBUG] Raw scraped data: {data}")
+        
+        # Return it directly to the browser so you can inspect it immediately
+        return jsonify(data)
+        
+    except Exception as e:
+        print(f"[ERROR] Route /api/olis crashed: {str(e)}")
+        return jsonify({"error": str(e)}), 500
 
 
 if __name__ == '__main__':
